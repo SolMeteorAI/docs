@@ -46,6 +46,7 @@
             "group": "Manage liquidity",
             "pages": [
               "portfolio",
+              "automations",
               "balances-cleanup",
               "sol-reclaim",
               "rewards"

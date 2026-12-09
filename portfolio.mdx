@@ -7,7 +7,7 @@ Open [Portfolio](https://fabriq.trade/portfolio-beta) to track positions, P&L, t
 
 ## Wallet management
 
-Use the wallet switcher to move between your connected wallet and saved wallets. Use the address field to open a recent search or look up another wallet. Save an address with a label for repeat tracking. You can rename, remove, and reorder saved entries.
+Use the wallet switcher to move between your connected wallet and saved wallets. Type in the switcher to search saved wallets by name or address. Use the address field to open a recent search or look up another wallet. Save an address with a label for repeat tracking. You can rename, remove, and reorder saved entries.
 
 ### View several wallets together
 
@@ -60,7 +60,23 @@ A **Low confidence PnL** warning means the position uses an estimated token pric
 
 Open **Active Positions** to see positions grouped by pool. Switch between table and card views, or expand a pool row to inspect individual positions and activity. Depending on the pool type, you can see range status, deposits and withdrawals, pending fees and rewards, current value, and P&L.
 
-Search by pool name or use the table filters to narrow by protocol, range status, position source, or available metrics. Use the **Active Positions Summary** in Overview to see totals across your open positions.
+Search by pool name or use the table filters to narrow by protocol, range status, position source, or available metrics. The pool type filter groups pools by protocol and has **Select all**, **Clear**, and **Only** shortcuts. Use the **Active Positions Summary** in Overview to see totals across your open positions.
+
+CLMM and DLMM Pro pools show a **Tick Spacing** badge in the place where DLMM pools show bin step.
+
+## Automations
+
+For Meteora DLMM positions, select the bot icon next to a position's P&L to close it automatically on a take profit, a stop loss, or when the price leaves its range. You can also zap the proceeds out to SOL or USDC. See [Automations](/automations).
+
+## Position history charts
+
+Select the chart icon on an active position, a closed position, or a pool row to open its history. A pool row combines its positions.
+
+- **MCAP** and **Price** show the base token in USD or in the quote token, with each position's range drawn as a band. Hover to see whether the price was in range.
+- **PnL** (as a percentage or an amount) and **Value** show how the position performed over time.
+- Markers show **Added liquidity**, **Removed liquidity**, **Claimed fees**, and **Claimed rewards**. Use the mouse wheel to zoom the time axis.
+
+One chart covers up to 100 positions. Select **Share chart** to create an image card of the chart.
 
 ## Supported protocols
 
@@ -69,7 +85,7 @@ Portfolio tracks positions across these Solana programs. The action menu shows w
 | Pool family | Tracked programs | Available actions |
 | --- | --- | --- |
 | Meteora liquidity pools | DLMM, DAMM V2 | Claim, close, or Zap Out where available. |
-| Meteora DLMM Pro | DLMM Pro | Claim and withdraw. |
+| Meteora DLMM Pro | DLMM Pro | Claim, withdraw, and Zap Out. |
 | Concentrated liquidity (CLMM) | Byreal, Orca, PancakeSwap, Raydium | Claim, withdraw, and Zap Out where supported by the position. Orca and Raydium CLMM withdrawals are full withdrawals. |
 | Constant product | Pump.fun AMM, Raydium CPMM and AMM V4, Heaven AMM | Withdraw supported positions. Trading fees accrue in pool reserves and are realized through withdrawals. |
 
@@ -85,13 +101,13 @@ Zap Out converts eligible position proceeds to SOL or USDC. Use the **Claim** me
 
 1. Open the action menu for the positions you want to manage.
 2. Select SOL or USDC when a quote is available. Review the estimated output before signing.
-3. Follow the status until the transaction confirms. Larger exits may be split into multiple transactions.
+3. Follow the status until the transaction confirms. Larger exits, such as closing a very wide DLMM position, may be split into multiple transactions. If a transaction would fail, Fabriq tells you which one before sending it.
 
 Where applicable, reward tokens are collected separately in their original form.
 
 ## Closed Positions
 
-Review closed positions by pool, with realized P&L, close timing, deposits, withdrawals, and fees. Expand a row to inspect individual positions, or filter the list to compare outcomes across programs.
+Review closed positions by pool, with realized P&L, close timing, deposits, withdrawals, and fees. Expand a row to inspect individual positions, or filter the list to compare outcomes across programs. A bot icon marks positions that were [closed by an automation](/automations#closed-positions).
 
 <Frame>
   <img src="/images/current/portfolio-closed-positions.jpg" alt="Closed Positions table showing example pools, position counts, realized P&L, close dates, and liquidity totals" />
@@ -99,7 +115,19 @@ Review closed positions by pool, with realized P&L, close timing, deposits, with
 
 ## PnL Cards
 
-Use the share controls on supported active or closed positions, charts, and calendar views to create downloadable P&L cards.
+Use the share controls on supported active or closed positions, charts, and calendar views to create downloadable P&L cards. Cards for your own positions can show their automation badges. Select **Hide automation badges** to leave them off.
+
+### Recap videos
+
+Switch the share dialog from **Image** to **Video** to create a short recap film you can download or share:
+
+| Shared from | Styles |
+| --- | --- |
+| A position or pool row | **Corridor** (with an MCAP, Price, or PnL chart), **Tidemark**, **Stub** |
+| A day in the calendar | **Strike**, **Raster**, **Loom** |
+| A month in the calendar | **Imprint**, **Throughline**, **Mint** |
+
+For position videos, use **Result** to show the P&L value, the P&L percentage, or both, and **Amounts** to show or hide deposits, fees, and withdrawals. Corridor covers up to 100 positions. For larger pools, use Tidemark or Stub.
 
 ## Transactions
 
