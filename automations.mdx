@@ -25,6 +25,10 @@ Automations exit your Meteora positions for you when a rule you set is met. You 
     - **Individual** sets rules for one position. Select it with **Position**.
 
     Combined and Individual automations in the same pool exclude each other. Enabling one turns the other off, and the editor tells you this before you enable it.
+
+    <Frame caption="A Combined automation on two MET-SOL positions: exit at -8% or after 10 minutes above range, and keep the empty positions open.">
+      <img src="/images/current/automations-editor-combined.jpg" alt="Automation editor for a MET-SOL DLMM pool with Apply to set to Combined for 2 positions, a -8% stop loss, a 10-minute price above range rule, Only Withdraw selected, and the automation enabled" />
+    </Frame>
   </Step>
   <Step title="Set the rules">
     Under **Close when**, tick one or more rules:
@@ -43,6 +47,10 @@ Automations exit your Meteora positions for you when a rule you set is met. You 
     Out-of-range delays are in minutes and start at 5. **0** triggers as soon as the position leaves its range. On DLMM Pro, a price that sits in a gap between your ranges doesn't count as out of range. DAMM v2 pools don't offer out-of-range rules.
 
     The automation triggers on the first rule that is met. The summary above the enable control spells out what you've set, for example *Close at -10% or +20%, after 5 minutes above range, or immediately below range.*
+
+    <Frame caption="A SOL-USDC DLMM position set to close at -10% or +20%, or when the price leaves its range, and zap to USDC.">
+      <img src="/images/current/automations-editor-dlmm.jpg" alt="Automation editor for a SOL-USDC DLMM position with a -10% stop loss, a +20% take profit, both out-of-range rules, Withdraw & Close, Zap out to USDC, and the automation enabled" />
+    </Frame>
   </Step>
   <Step title="Choose what happens on exit">
     Under **On close**:
@@ -51,6 +59,10 @@ Automations exit your Meteora positions for you when a rule you set is met. You 
     - **DAMM v2 and DLMM Pro pools:** the automation always withdraws everything and leaves the empty position open, because only the owner can close these positions.
 
     Tick **Zap out to** the quote token, such as SOL, USDC, or WBTC, to swap the base token into the quote token after the exit. Without a zap, you get both tokens back as they are.
+
+    <Frame caption="DLMM Pro and DAMM v2 editors have no Withdraw & Close choice. This JUP-SOL DLMM Pro automation is set up but not yet enabled.">
+      <img src="/images/current/automations-editor-dlmm-pro.jpg" alt="Automation editor for a JUP-SOL DLMM Pro position with a -12% stop loss, a +25% take profit, a 30-minute price below range rule, Zap out to SOL, and the Enable automation switch off" />
+    </Frame>
   </Step>
   <Step title="Enable it">
     The first time, select **Enable automation** and sign the setup transaction in your wallet (see [What the setup signature allows](#what-the-setup-signature-allows)). Once the setup is in place, **Enable automation** becomes a switch, and turning it on or off doesn't need a signature.
@@ -97,6 +109,10 @@ To automate a new position in the same pool after an automation has finished, op
 | No icon | The position is empty, managed by HawkFi, or in an unsupported pool. |
 
 **Badges** under a position's P&L show its active rules: **TP**, **SL**, **OOR ↑**, **OOR ↓** (or **OOR ↕** for both sides), and **ZAP** with the target token. Hover over them to see the exact values. Only you see these badges, not other people viewing your wallet.
+
+<Frame caption="Active automations show a filled bot icon and their rules. The last row has no automation yet.">
+  <img src="/images/current/automations-badges.jpg" alt="Bot icons and badges for four example positions: SOL-USDC with TP, SL, OOR both sides, and ZAP to USDC; MET-SOL with SL and OOR above; JUP-SOL with TP and ZAP to SOL; and SOL-USDC with an outline bot and a NEW label" />
+</Frame>
 
 **Filter:** select the bot icon in the table header to **Show only positions with automations**.
 
