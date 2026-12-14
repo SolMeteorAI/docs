@@ -1,77 +1,84 @@
 ---
 title: Automations
-description: "Close Meteora DLMM positions automatically on take profit, stop loss, or out of range"
+description: "Exit Meteora DLMM, DAMM v2, and DLMM Pro positions automatically on take profit, stop loss, or out of range"
 ---
 
-Automations close your Meteora DLMM positions for you when a rule you set is met. You can set a take profit, a stop loss, and an out-of-range rule for each side of the range. You can also choose to zap the proceeds out to SOL or USDC. Fabriq watches each active automation around the clock, so you don't need to keep the app open.
+Automations exit your Meteora positions for you when a rule you set is met. You can set a take profit, a stop loss, and, on DLMM and DLMM Pro, an out-of-range rule for each side of the range. You can also choose to zap the proceeds out to the pool's quote token. Fabriq watches each active automation around the clock, so you don't need to keep the app open.
 
 ## Requirements
 
-- **Meteora DLMM positions only.** The bot button doesn't appear for other pool types or for positions managed by HawkFi.
+- **Meteora DLMM, DAMM v2, and DLMM Pro positions.** The bot button doesn't appear for other pool types, for positions managed by HawkFi, or for positions with no liquidity and no unclaimed fees.
 - **Sign in to Fabriq**, and make sure the wallet that owns the positions is linked to your account. If you're signed out, the bot button shows **Log in to set automations**.
 - **Connect the owner wallet** to sign the one-time setup. Automations can't be set from a combined view of several wallets, so select a single wallet first.
-- **Zap out needs a SOL or USDC quote token.** In other pools you can still use every close rule, but the zap option shows **Needs a SOL or USDC quote**.
+- **No locked or vesting liquidity.** If a position's liquidity is locked or still vesting, the editor shows **Automation unavailable** instead of the enable control.
 
 ## Set up an automation
 
 <Steps>
   <Step title="Open the editor">
-    In [Portfolio](/portfolio), go to **Active Positions** and select the bot icon next to the P&L of a DLMM pool or position. Positions without an automation show a **NEW** label under the icon. In card view, the bot icon sits in the header of the P&L card.
+    In [Portfolio](/portfolio), go to **Active Positions** and select the bot icon next to the P&L of a supported pool or position. Positions without an automation show a **NEW** label under the icon. In card view, the bot icon sits in the header of the P&L card.
   </Step>
   <Step title="Choose what it applies to">
     If a pool row has more than one position, choose under **Apply to**:
 
-    - **Combined** treats the pool's positions as one. The rules compare their total P&L, and a trigger closes all of them.
+    - **Combined** treats the pool's positions as one. The rules compare their total P&L, and a trigger exits all of them.
     - **Individual** sets rules for one position. Select it with **Position**.
 
     Combined and Individual automations in the same pool exclude each other. Enabling one turns the other off, and the editor tells you this before you enable it.
   </Step>
-  <Step title="Set the close rules">
+  <Step title="Set the rules">
     Under **Close when**, tick one or more rules:
 
-    | Rule | Closes the position when |
-    | --- | --- |
-    | **Stop loss** | P&L falls to the value you set. |
-    | **Take profit** | P&L rises to the value you set. |
-    | **Price above range** | The price stays above your range (the position is 100% quote token) for the delay you set. |
-    | **Price below range** | The price stays below your range (the position is 100% base token) for the delay you set. |
+    | Rule | Triggers when | Pools |
+    | --- | --- | --- |
+    | **Stop loss** | P&L falls to the value you set. | All |
+    | **Take profit** | P&L rises to the value you set. | All |
+    | **Price above range** | The price stays above your range (the position is 100% quote token) for the delay you set. | DLMM, DLMM Pro |
+    | **Price below range** | The price stays below your range (the position is 100% base token) for the delay you set. | DLMM, DLMM Pro |
 
-    For take profit and stop loss, choose **%** for a return percentage or a currency amount for absolute P&L. Use **PnL basis** to measure P&L in your display currency or in SOL. The stop loss must be below the current P&L, and the take profit must be above both the current P&L and the stop loss. You can set a negative take profit, for example to limit a loss on a position that is already down.
+    For take profit and stop loss, choose **%** for a return percentage or a currency amount for absolute P&L. Use **PnL basis** to measure P&L in your display currency or in SOL. Each field starts with a suggestion 5 points below or above your current P&L, but a rule only applies once you tick it. Under each ticked rule, the editor shows what your P&L would be when it triggers, for example **PnL at stop loss: -$25.00 (-10%)**.
 
-    Out-of-range delays are in minutes. **0** closes the position as soon as it leaves the range. The editor warns you if a position is already out of range on a side you turn on.
+    The stop loss must be below the current P&L, and the take profit must be above both the current P&L and the stop loss. If a value doesn't fit, the editor shows the problem in yellow, and you can't enable the automation until you fix it.
 
-    The position closes on the first rule that is met. The summary above the enable control spells out what you've set, for example *Close at -10% or +20%, after 5 minutes above range, or immediately below range.*
+    Out-of-range delays are in minutes and start at 5. **0** triggers as soon as the position leaves its range. On DLMM Pro, a price that sits in a gap between your ranges doesn't count as out of range. DAMM v2 pools don't offer out-of-range rules.
+
+    The automation triggers on the first rule that is met. The summary above the enable control spells out what you've set, for example *Close at -10% or +20%, after 5 minutes above range, or immediately below range.*
   </Step>
-  <Step title="Choose what happens on close">
-    Under **On close**, tick **Zap out to SOL** or **Zap out to USDC** to swap the base token into the quote token after closing. Without a zap, you get both tokens back as they are.
+  <Step title="Choose what happens on exit">
+    Under **On close**:
+
+    - **DLMM pools:** choose **Withdraw & Close** (the default) to withdraw everything and close the position, or **Only Withdraw** to withdraw everything and keep the empty position open.
+    - **DAMM v2 and DLMM Pro pools:** the automation always withdraws everything and leaves the empty position open, because only the owner can close these positions.
+
+    Tick **Zap out to** the quote token, such as SOL, USDC, or WBTC, to swap the base token into the quote token after the exit. Without a zap, you get both tokens back as they are.
   </Step>
   <Step title="Enable it">
     The first time, select **Enable automation** and sign the setup transaction in your wallet (see [What the setup signature allows](#what-the-setup-signature-allows)). Once the setup is in place, **Enable automation** becomes a switch, and turning it on or off doesn't need a signature.
   </Step>
 </Steps>
 
-Changes save automatically while you edit. There is no save button. If you add positions to an automation that's already on, you might be asked to sign again so the new positions are covered.
+Changes save automatically while you edit. There is no save button. If you add new positions to an automation that's already on, you might be asked to sign again for those positions. Positions you've already approved never need a second signature.
 
 ## What happens when a rule triggers
 
 Fabriq checks every active automation every few seconds. When a rule is met, Fabriq:
 
-1. Removes all liquidity, claims fees and rewards, and closes each covered position. The position rent goes back to your wallet.
-2. Takes Fabriq's fee from the claimed fees in the same transaction (see [Fees](#fees)).
-3. If zap out is on, swaps the withdrawn base token to SOL or USDC through DFlow. Fabriq uses automatic slippage and a 10% price-impact limit, and it re-quotes up to three times. If no swap succeeds, the tokens are returned to your wallet as they are.
+1. Withdraws all liquidity and claims fees and rewards from each covered position. With **Withdraw & Close** on DLMM, it also closes the position and the position rent goes back to your wallet. Otherwise, the empty position stays open, and you can close it yourself later to get its rent back.
+2. Takes Fabriq's fee in the same transaction (see [Fees](#fees)).
+3. If zap out is on, swaps the withdrawn base token to the quote token. Fabriq quotes the best route across Titan, Jupiter, and OKX, starting at 1% slippage. If a swap misses its minimum, Fabriq waits and tries again with wider slippage, up to 10%, for up to five attempts. If no swap succeeds, the tokens are returned to your wallet as they are.
 
-Proceeds go to your wallet's token accounts. **SOL stays as wrapped SOL (WSOL)**, because your other SOL-pool automations close into the same account. You can unwrap it at any time from your wallet or from [Balances](/balances-cleanup).
+Proceeds go to your wallet's token accounts. **SOL stays as wrapped SOL (WSOL)**, because your other SOL-pool automations exit into the same account. You can unwrap it at any time from your wallet or from [Balances](/balances-cleanup).
 
-The automation counts as **completed** once the positions are closed, even if a later step such as the zap didn't go through.
+An automation is finished once the positions are emptied, even if a later step such as the zap didn't go through. The bot icon and the switch then show it as off.
 
 ### Retries
 
-If a close doesn't land, the automation stays on and Fabriq tries again after 30 seconds, then after 60 seconds, as long as the rule still holds. After a third failure the automation stops. To start over, save the automation again.
+If an exit doesn't land, the automation stays on and Fabriq tries again after 30 seconds, then after 60 seconds, as long as the rule still holds. After a third failure the automation stops. To start over, save the automation again.
 
 ### When an automation ends without running
 
 - **You closed the positions yourself.** The automation ends.
-- **You withdrew all liquidity but kept the position open.** A position without liquidity or unclaimed fees has nothing to close. If none of the covered positions hold anything for 10 minutes, the automation ends. If you add liquidity back within those 10 minutes, it keeps running.
+- **You withdrew all liquidity but kept the position open.** A position without liquidity or unclaimed fees has nothing to withdraw. If none of the covered positions hold anything for 10 minutes, the automation ends. If you add liquidity back within those 10 minutes, it keeps running.
 
 To automate a new position in the same pool after an automation has finished, open the editor and enable it again. Fabriq starts a new automation and keeps the history of the finished one.
 
@@ -87,6 +94,7 @@ To automate a new position in the same pool after an automation has finished, op
 | Filled, amber | A Combined automation doesn't cover positions you opened after setting it up. |
 | Amber with a clock badge | Waiting: a token account is missing (see below). |
 | Red, crossed out | Turned off because a token account stayed missing for 24 hours. |
+| No icon | The position is empty, managed by HawkFi, or in an unsupported pool. |
 
 **Badges** under a position's P&L show its active rules: **TP**, **SL**, **OOR ↑**, **OOR ↓** (or **OOR ↕** for both sides), and **ZAP** with the target token. Hover over them to see the exact values. Only you see these badges, not other people viewing your wallet.
 
@@ -98,7 +106,7 @@ To automate a new position in the same pool after an automation has finished, op
 
 ### Missing token accounts
 
-Every close pays into your token accounts for the pool's tokens and its reward tokens. The setup creates any you don't have. If you later close one of them, for example with a wallet's account cleanup, Fabriq can recreate it during the close. Each account it recreates adds 0.002 SOL to the minimum fee.
+Every exit pays into your token accounts for the pool's tokens and its reward tokens. The setup creates any you don't have. If you later close one of them, for example with a wallet's account cleanup, Fabriq can recreate it during the exit. Each account it recreates adds 0.002 SOL to the minimum fee.
 
 Fabriq only recreates accounts when the position's fees cover that cost. Until they do, the automation waits. The bot icon shows a clock badge, and the editor shows **Token accounts missing** with how much has accrued so far and the time left. To stop waiting, select **Create token accounts** and sign. You pay the account rent yourself. If the accounts are still missing after 24 hours, the automation turns off and the icon shows a crossed-out bot. Turn it back on to create the accounts and continue.
 
@@ -112,26 +120,30 @@ Only you see the trigger badges under a closed position's P&L. Hover over them t
 - **PnL when triggered**
 - whether the proceeds were zapped out
 
+Positions that an automation emptied but left open, such as DAMM v2 and DLMM Pro positions or DLMM positions set to **Only Withdraw**, stay in **Active Positions** until you close them, so they don't get these markers.
+
 [PnL cards](/portfolio#pnl-cards) show the same badges: the active rules for open positions, and the rule that fired for closed ones. Select **Hide automation badges** in the share dialog to leave them off.
 
 ## Fees
 
-An automated close uses Fabriq's standard LP fee: **8% of the swap fees the close claims**. Rewards are not charged. Each automated close also has a minimum fee:
+An automated exit uses Fabriq's standard LP fee: **8% of the swap fees the exit claims**. Rewards are not charged. Each automated exit also has a minimum fee:
 
-- **0.001 SOL** minimum per execution, which includes any transaction tips Fabriq pays to land the close (up to 0.001 SOL)
+- **0.001 SOL** minimum per execution, which includes any transaction tips Fabriq pays to land the exit (up to 0.001 SOL)
 - **plus 0.002 SOL** for each of your token accounts Fabriq has to recreate
 
-Fabriq values claimed fees at market token prices, not at the pool's own price. The fee is taken inside the close transaction and never exceeds what the close returns. A position worth less than the minimum pays only what it holds. Fabriq pays the network and priority fees for the close and the zap.
+Fabriq values claimed fees at market token prices, not at the pool's own price. The fee is taken inside the exit transaction, and only from the **base token** the exit returns. The quote token never pays. The fee never exceeds the base tokens returned, so an exit that returns no base token, such as a position entirely in the quote token above its range, pays nothing. Fabriq pays the network and priority fees for the exit and the zap.
 
 ## What the setup signature allows
 
 The setup transaction only includes what's missing on-chain. It can:
 
-- Create your token accounts for the pool's tokens and reward tokens. You pay their rent, and they stay yours.
-- Set Fabriq's automation program as the **operator** of each covered position, so it can close them.
-- Approve the program as a **delegate** on your base-token account, and on your SOL or USDC account if the pool quotes in one. The delegate lets the program take Fabriq's fee and, with zap out, swap the base token.
+- Create your token accounts for the pool's tokens and reward tokens, plus Fabriq's fee account for the base token. You pay their rent, and your accounts stay yours.
+- Give Fabriq's automation program permission to exit each covered position:
+  - **DLMM:** the program becomes the position's **operator**.
+  - **DAMM v2 and DLMM Pro:** the program becomes a **delegate** of the position with only three permissions: remove liquidity, claim fees, and claim rewards. It can't add liquidity, lock the position, change its range, or move the position NFT.
+- Approve the program as a **delegate** on your base-token account, so it can take Fabriq's fee and, with zap out, swap the base token. This is the only token approval. Your quote token, such as SOL or USDC, is never approved.
 
-The program acts only through its on-chain instructions, and DLMM pays an operator's close into your own token accounts. Turning an automation off stops all executions, but the permissions stay in place until you revoke them in your wallet.
+Every withdrawal and claim can only pay into your own token accounts. Turning an automation off stops all executions, but the permissions stay in place until you revoke them in your wallet.
 
 <Note>
   Fabriq's automation program is `FABozvKoYePfVGD8kV1TzPSU84Kg4RwXzEmHouo6qek3` on Solana mainnet.
@@ -139,6 +151,8 @@ The program acts only through its on-chain instructions, and DLMM pays an operat
 
 ## Limits
 
-- Only Meteora DLMM positions are supported. Token-2022 tokens with a transfer hook are not supported. Tokens with a transfer fee work.
-- If Fabriq recreates one of your token accounts, it has no delegate, so that close skips the zap. Use **Create token accounts** to restore the zap.
+- Only Meteora DLMM, DAMM v2, and DLMM Pro positions are supported. Positions with locked or vesting liquidity can't be automated.
+- Token-2022 tokens with a transfer hook are not supported. Tokens with a transfer fee work.
+- If no route can swap the base token to the quote token, the zap fails and you get the tokens back as they are.
+- If Fabriq recreates one of your token accounts, it has no delegate, so that exit skips the zap. Use **Create token accounts** to restore the zap.
 - Take profit and stop loss don't trigger while a position's P&L is unknown or marked **Low confidence PnL**, which happens when a token has no market price. Out-of-range rules still apply.

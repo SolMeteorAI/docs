@@ -653,7 +653,7 @@ paths:
             type: integer
         - name: fees_in_quote_token
           in: query
-          description: Only DLMM pools that pay their fees in the quote token.
+          description: Only Meteora DAMM v2, DLMM and DLMM Pro pools that pay their fees in the quote token.
           schema:
             type: boolean
         - name: eligible_only
@@ -2058,11 +2058,14 @@ components:
               example: 4
             collect_fee_mode:
               type: [string, "null"]
-              description: Meteora DLMM only. Which token fees are paid in.
-              enum: [input_token, token_y, null]
+              description: >-
+                Meteora DAMM v2, DLMM and DLMM Pro only. Which token fees are paid in: the swap's
+                input token (input_token, DLMM), its output token (output_token, DLMM Pro and
+                DAMM v2), or token Y alone (token_y; for DAMM v2 also in compounding pools).
+              enum: [input_token, output_token, token_y, null]
             fees_in_quote_token:
               type: boolean
-              description: True when a DLMM pool pays fees only in token Y and token Y is the quote.
+              description: True when a DAMM v2, DLMM or DLMM Pro pool pays fees only in token Y and token Y is the quote.
         permanent_lock_pct:
           type: [number, "null"]
           description: Meteora DAMM v2 only. Share of liquidity permanently locked, in percent.

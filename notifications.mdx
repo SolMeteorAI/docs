@@ -1,32 +1,61 @@
 ---
-title: Pool Alerts
-description: "Create alerts from pool activity and manage delivery in Fabriq"
+title: Alerts
+description: "Get alerts when pools match your rules or when your positions close"
 ---
 
-Pool alerts notify you when tracked pools match your rules. Sign in and open **Notifications** in the app header where available.
+Fabriq has two kinds of alerts:
 
-## Create an alert
+- **Trending alerts** notify you when pools match your rules.
+- **Position closed alerts** send you a P&L card every time one of your positions closes.
+
+Sign in and open **Notifications** in the app header. The **Alerts** tab has a **Portfolio** section for position closed alerts and a **Trending** section for your trending rules.
+
+## Trending alerts
 
 <Steps>
   <Step title="Start a rule">
-    Open **Notifications → Alerts → New alert**, or configure your [Trending filters](/trending-pools/filters-metrics) and select **Create alert from these filters**.
+    Open **Alerts → Trending → New alert**, or configure your [Trending filters](/trending-pools/filters-metrics) and select **Create alert from these filters**. You can have up to 5 trending alerts.
   </Step>
   <Step title="Set the criteria and cooldown">
-    Give the alert a name and set at least one numeric metric range. Add pool, token, or launchpad criteria as needed. The cooldown controls how soon the same pool can trigger that alert again.
+    Give the alert a name and set at least one numeric metric range. You can use pool metrics or a token's totals across all its pools (**Token Total** volume, transactions, makers, and LP fees over 5m, 1h, 6h, or 24h). Add pool, token, quote token, or launchpad criteria as needed. The cooldown controls how soon the same pool can trigger that alert again.
   </Step>
   <Step title="Preview and save">
     Select **Preview** to check matches against the current snapshot. Choose any linked delivery destinations you want to use, then select **Save**.
   </Step>
 </Steps>
 
-## Manage delivery
+**Inbox** shows matched trending alerts. In **Alerts**, you can edit, pause, or delete rules.
 
-- **Inbox** shows matched alerts and notification status.
-- **Alerts** lets you edit, pause, or delete rules.
-- **Channels** lets you manage browser push devices, link Telegram, connect a Discord destination, or add an email address. Grant notification permission when adding a browser.
+## Position closed alerts
+
+Get a message with your P&L card whenever a position in your connected wallet closes. This includes positions you close yourself, positions closed by a Fabriq [automation](/automations), and positions in your HawkFi account, on any supported DEX.
+
+<Steps>
+  <Step title="Open the settings">
+    In **Alerts → Portfolio**, select the gear on the **Position closed** card. You can also select **Position Close Alert** in a position's P&L card share dialog. A new alert starts from that card's current look.
+  </Step>
+  <Step title="Design the card">
+    Click a section of the card preview to hide or show it, and choose the currency. Pick a background and texture, or upload your own background image (PNG, JPEG, or WebP, up to 8 MB).
+  </Step>
+  <Step title="Choose where to send it and save">
+    Under **Send to**, pick browser, Telegram, Discord, or email destinations. Select **Test** next to a channel to send yourself a sample. Then select **Save**.
+  </Step>
+</Steps>
+
+Position closed alerts are off by default. Use the switch on the **Position closed** card to turn them on or off. You need at least one channel. Saving without a channel turns the alert off.
+
+Each message shows the pair, the P&L, how long the position was open, and a **View in Fabriq** link. Telegram, Discord, and email messages include the card image. If several positions in the same pool close in one transaction, you get one alert for all of them. If an automation closed the position, the message says so.
+
+Position closed alerts don't appear in the Inbox and don't count toward your 5 trending alerts.
+
+## Channels
+
+**Channels** lets you manage browser push devices, link Telegram, connect a Discord destination, or add an email address. Grant notification permission when adding a browser.
+
+If you link a Telegram account that's already linked to another Fabriq account, it moves to the account you're linking from. The other account stops sending alerts to that chat.
 
 ### Email alerts
 
 In **Channels → Email**, enter your address and select **Send confirmation**. Open the confirmation link within 24 hours to start receiving alerts. The status changes from **Awaiting confirmation** to **Active**. You can have one email address per account.
 
-Fabriq sends at most one email every 15 minutes, listing up to 25 alerts in full and counting the rest. Every email has a one-click unsubscribe link. If an email bounces or you unsubscribe, delivery stops until you send a new confirmation. Emails count toward the same alert limits as Telegram and Discord.
+For trending alerts, Fabriq sends at most one email every 15 minutes, listing up to 25 alerts in full and counting the rest. Trending emails count toward the same alert limits as Telegram and Discord. Position closed alerts send one email per close. Every email has a one-click unsubscribe link. If an email bounces or you unsubscribe, delivery stops until you send a new confirmation.

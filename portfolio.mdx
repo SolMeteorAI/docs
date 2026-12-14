@@ -66,7 +66,7 @@ CLMM and DLMM Pro pools show a **Tick Spacing** badge in the place where DLMM po
 
 ## Automations
 
-For Meteora DLMM positions, select the bot icon next to a position's P&L to close it automatically on a take profit, a stop loss, or when the price leaves its range. You can also zap the proceeds out to SOL or USDC. See [Automations](/automations).
+For Meteora DLMM, DAMM v2, and DLMM Pro positions, select the bot icon next to a position's P&L to exit it automatically on a take profit, a stop loss, or when the price leaves its range. You can also zap the proceeds out to the pool's quote token. See [Automations](/automations).
 
 ## Position history charts
 
@@ -100,8 +100,9 @@ Review the action and sign in your wallet. Fabriq's standard LP fee is **8% of t
 Zap Out converts eligible position proceeds to SOL or USDC. Use the **Claim** menu to zap eligible fees while keeping the position open, or the **Close** menu to exit the position and convert the proceeds.
 
 1. Open the action menu for the positions you want to manage.
-2. Select SOL or USDC when a quote is available. Review the estimated output before signing.
-3. Follow the status until the transaction confirms. Larger exits, such as closing a very wide DLMM position, may be split into multiple transactions. If a transaction would fail, Fabriq tells you which one before sending it.
+2. Select SOL or USDC when a quote is available. The quote refreshes live. Review the estimated output before signing. If every route would move the price too much, Fabriq shows the price-impact reason instead of a quote.
+3. Sign once in your wallet. Larger exits, such as closing a very wide DLMM position, may be split into several transactions, which you approve together and Fabriq sends one after another. If a transaction would fail, Fabriq tells you which one before sending it.
+4. Follow the status until the transactions confirm. The status shows which route filled the swap: **Titan**, **OKX**, **Jupiter**, or **Direct pool**.
 
 Where applicable, reward tokens are collected separately in their original form.
 
@@ -115,7 +116,7 @@ Review closed positions by pool, with realized P&L, close timing, deposits, with
 
 ## PnL Cards
 
-Use the share controls on supported active or closed positions, charts, and calendar views to create downloadable P&L cards. Cards for your own positions can show their automation badges. Select **Hide automation badges** to leave them off.
+Use the share controls on supported active or closed positions, charts, and calendar views to create downloadable P&L cards. Cards for your own positions can show their automation badges. Select **Hide automation badges** to leave them off. To receive a card like this every time a position closes, select **Position Close Alert** (see [Alerts](/notifications#position-closed-alerts)).
 
 ### Recap videos
 
