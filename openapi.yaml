@@ -2477,7 +2477,7 @@ components:
           $ref: "#/components/schemas/Money"
         return_on_capital_pct:
           type: [number, "null"]
-          description: PnL ÷ the most capital the position ever had in it, in percent.
+          description: PnL divided by time-weighted average net funding during funded periods, in percent.
         history_complete:
           type: boolean
           description: >-
@@ -2659,7 +2659,7 @@ components:
           $ref: "#/components/schemas/Money"
         return_on_capital_pct:
           type: [number, "null"]
-          description: The pool's PnL ÷ the most capital the wallet ever had in it, in percent.
+          description: Pool PnL divided by time-weighted average net funding, in percent. Idle gaps are excluded and simultaneous balances are added.
         first_opened_at:
           type: [string, "null"]
           format: date-time
