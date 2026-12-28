@@ -3,7 +3,7 @@ title: MCP server
 description: Give AI agents Fabriq data through the Model Context Protocol, paying per call with x402 or with an API key.
 ---
 
-Fabriq runs an [MCP](https://modelcontextprotocol.io) server, so assistants and agents such as Claude Code, Cursor and VS Code can look up tokens, pools, LP opportunities and wallets on their own. It serves the same data as the REST API, as twelve read-only tools designed around the questions agents ask.
+Fabriq runs an [MCP](https://modelcontextprotocol.io) server, so assistants and agents such as Claude Code, Cursor and VS Code can look up tokens, pools, LP opportunities, wallets and Fabriq's best token calls on their own. It serves the same data as the REST API, as thirteen read-only tools designed around the questions agents ask.
 
 ```text
 https://api.fabriq.trade/mcp
@@ -103,6 +103,7 @@ Every tool is read-only. Lists default to 10 results and page with `cursor`, usi
 | `get_wallet_pnl` | Realized PnL for a period: total, by day or by pool | $0.005 |
 | `get_wallet_lp_score` | The 30-day LP score and rank | $0.01 |
 | `get_wallet_activity` | Recent opens, deposits, withdrawals, claims and closes | $0.005 |
+| `get_top_calls` | Fabriq's best Telegram calls of the last 30 days, ranked by peak multiple | $0.005 |
 
 Pool tools return a summary by default: the fields that matter for choosing a pool, with 1-hour and 24-hour stats. Pass `detail: "full"` for the complete [Pool](/api-reference/introduction#pools) object. Other tools return what the matching REST endpoint returns, without image URLs.
 

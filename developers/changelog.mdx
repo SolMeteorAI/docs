@@ -3,6 +3,13 @@ title: Changelog
 description: Changes to the Fabriq API.
 ---
 
+<Update label="December 2026" description="v1.0">
+  - Calls: [`GET /calls/top`](/api-reference/calls/get-top-calls), the best token calls of Fabriq's Telegram channel ([t.me/FabriqTrending](https://t.me/FabriqTrending)) in a period of up to 30 days, ranked by the highest price each token held after the call. Each call has the token (symbol, name, logo), the call's time, FDV, price and Telegram link, the peak and where the token is now.
+  - [MCP server](/developers/mcp): a thirteenth tool, `get_top_calls`.
+  - [x402](/developers/pay-per-request#errors): when payments fail because of a problem on our side, the API now answers `503 unavailable` instead of `402 payment_required`.
+  - [x402](/developers/pay-per-request): payments are now settled through PayAI instead of Coinbase. Clients that read the offer from each `402` answer need no change; on Solana the offer names another `feePayer`.
+</Update>
+
 <Update label="November 2026" description="v1.0">
   First version of the public API.
 

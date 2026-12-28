@@ -138,6 +138,11 @@
             ]
           },
           {
+            "group": "Calls",
+            "openapi": "openapi.yaml",
+            "pages": ["GET /calls/top"]
+          },
+          {
             "group": "Portfolio",
             "openapi": "openapi.yaml",
             "pages": [

@@ -7,7 +7,7 @@ import X402Examples from "/snippets/x402-examples.mdx";
 
 Paying per request is the standard way to call the Fabriq API. [x402](https://www.x402.org) is an open protocol for paying for HTTP requests: you pay half a cent or a cent in USDC for each request, from your own wallet. There's no signup and no key, which suits scripts and AI agents.
 
-Fabriq accepts x402 version 2 payments in **USDC on Solana and on Base**, verified and settled through Coinbase's facilitator.
+Fabriq accepts x402 version 2 payments in **USDC on Solana and on Base**, verified and settled through [PayAI](https://payai.network)'s facilitator.
 
 ## How it works
 
@@ -115,7 +115,7 @@ The header decodes to:
 | --- | --- |
 | 402 | No key and no payment; or the payment was refused: it doesn't match the offer, was already used, failed verification (`Payment rejected: <reason>`, for example `insufficient_funds`) or couldn't be settled. The response always carries a fresh challenge. |
 | 429 | Too many requests from your paying wallet. |
-| 503 | The facilitator is unreachable. You were not charged; retry. |
+| 503 | Payments are temporarily unavailable on our side. You were not charged; retry later, with the same payment while it is still valid. |
 
 ## Limits
 
